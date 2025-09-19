@@ -1,0 +1,19 @@
+[Unit]
+Description=Flowise AI Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/usuario/Flowise
+ExecStart=/usr/bin/npm start
+User=usuario
+Group=usuario
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+[Install]
+WantedBy=multi-user.target
